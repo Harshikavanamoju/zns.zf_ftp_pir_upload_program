@@ -1,0 +1,46 @@
+<!--
+
+    Copyright (C) 2009-2024 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form" controllerName="com.sap.tdpirTDPIRManagePIR.controller.ListReportExt">
+	<Dialog contentWidth="500px" title="{i18n>CreatePIRtitle}" contentHeight="180px">
+		<f:SimpleForm id="CreatePIRForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="5"
+			adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+			singleContainerFullSize="true">
+			<f:content align="Center">
+				<Label text="{i18n>SelectVersion}" tooltip="{i18n>SelectVersion}"/>
+				<!--<ComboBox id="versionListId" selectionChange="onVersionListChange" required="true" showValueStateMessage="false"-->
+				<!--	items="{ path : '/PlannedIndepRqmtVersion' }">-->
+				<!--	<core:Item key="{Version}" text="{parts:[{path:'Version'},{path:'PlndIndepRqmtVersionText'}], formatter:'._formatter.formatVersionText'}"/>-->
+				<!--</ComboBox>-->
+				<Select id="versionListId" change="onVersionListChange" items="{ path : '/PlannedIndepRqmtVersion' }">
+					<core:Item key="{Version}" text="{parts:[{path:'Version'},{path:'PlndIndepRqmtVersionText'}], formatter:'._formatter.formatVersionText'}"/>
+				</Select>
+				<Label id="idVersionActive" text="{i18n>VersionActive}" tooltip="{i18n>VersionActive}"/>
+				<Switch id="versionActvId" customTextOn="{i18n>Yes}" customTextOff="{i18n>No}" tooltip="{i18n>VersionActive}"></Switch>
+				<Label id="lblReqType" text="{i18n>ReqTypeLabel}" tooltip="{i18n>ReqTypeLabel}"/>
+				<ComboBox id="reqTypeListId" selectionChange="onReqTypListChange" required="false" items="{ path : '/PlannedIndepRqmtType' }">
+					<core:Item key="{PlndIndepRqmtType}"
+						text="{parts:[{path:'PlndIndepRqmtType'},{path:'RequirementTypeName'}], formatter:'._formatter.formatRequirementText'}"/>
+				</ComboBox>
+				<Label id="lblReqPlan" text="{i18n>ReqPlanLabel}" tooltip="{i18n>ReqPlanLabel}"/>
+				<Input id="reqPlanSelId" value="" liveChange="onLiveChangeInput" valueStateText="{i18n>ErrorSpecialCharacter}" />
+				<Label id="lblReqSeg" visible="false" text="{i18n>ReqSegLabel}" tooltip="{i18n>ReqSegLabel}"/>
+				<MultiInput id="reqSegListId" required="false" visible="false" type="Text" textFormatMode="KeyValue" showSuggestion="true"
+					showValueHelp="true" suggestionItems="{reqSegLis>/}" valueHelpRequest="handleValueHelp" suggestionItemSelected="suggestionItemSelected">
+					<suggestionItems>
+						<core:ListItem key="{reqSegLis>PlndIndepRqmtSegment}" text="{reqSegLis>PlndIndepRqmtSegment}"/>
+					</suggestionItems>
+				</MultiInput>
+			</f:content>
+		</f:SimpleForm>
+		<beginButton>
+			<Button id="createEditPIRButtonId" enabled="false" press="onPressCreateEditPIR" text="{i18n>CreateDialogButtonOK}" type="Emphasized"/>
+		</beginButton>
+		<endButton>
+			<Button press="onCreatePIRCancel" text="{i18n>CreateCancelDialogButtonCancel}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

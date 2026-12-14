@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://github.io
+
+specVersion: "4.0"
+metadata:
+  name: zns.zf_ftp.pir_upload_program
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /resources/sap/i2d/mpe/lib/aors1
+            pathReplace: /sap/bc/ui5_ui5/sap/aor_libs1
+            url: http://saps4hana:44300
+            destination: S4BasicAuthXAD201_BAS
+          - path: /sap
+            url: http://saps4hana:44300
+            destination: S4BasicAuthXAD201_BAS
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**

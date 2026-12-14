@@ -1,0 +1,89 @@
+<!--
+
+    Copyright (C) 2009-2024 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<core:View xmlns:commons="sap.ui.commons" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form" xmlns:l="sap.ui.layout"
+	xmlns:sfi="sap.ui.comp.smartfield" xmlns:sfo="sap.ui.comp.smartform" xmlns:table="sap.ui.table"
+	xmlns:template="http://schemas.sap.com/sapui5/extension/sap.ui.core.template/1" xmlns:uxap="sap.uxap" xmlns="sap.m"
+	controllerName="zns.zf_ftp.pir_upload_program.ext.controller.pirData" xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:container="sap.suite.ui.commons">
+	<container:ChartContainer id="chartContainer" showFullScreen="true" showPersonalization="false" autoAdjustHeight="true"
+		personalizationPress="attachPersonalizationPress" contentChange="attachContentChange">
+		<container:content>
+			<container:ChartContainerContent id="_IDGenChartContainerContent1" icon="sap-icon://table-view" title="{i18n>TableView}">
+				<container:content>
+					<Table id="idProductsTable" items="{ path: '/results/' }" mode="SingleSelectMaster" selectionChange="onSelectionChange">
+
+						<columns>
+							<Column id="stableIdHPlanningPeriod" hAlign="Left">
+								<Text id="_IDGenText23" text="{i18n>HPlanningPeriod}" tooltip="{i18n>HPlanningPeriod}"></Text>
+							</Column>
+							<Column id="stableIdHUnitOfMeasure" hAlign="Left" width="4rem" minScreenWidth="Tablet" demandPopin="true">
+								<Text id="_IDGenText24" text="{i18n>HUnitOfMeasure}" tooltip="{i18n>MaterialDetailTableColumnToolTipUnitOfMeasure}"></Text>
+							</Column>
+							<Column id="stableIdHPlannedQty" hAlign="Right" minScreenWidth="Tablet" demandPopin="true">
+								<Text id="_IDGenText25" text="{i18n>HPlannedQty}" tooltip="{i18n>HPlannedQtyToolTip}"></Text>
+							</Column>
+							<Column id="stableIdWithdrawalQuantity" hAlign="Right" minScreenWidth="Desktop" demandPopin="true">
+								<Text id="_IDGenText26" text="{i18n>WithdrawalQuantity}" tooltip="{i18n>HSalesQty}"></Text>
+							</Column>
+							<Column id="stableIdHSalesQty" hAlign="Right" minScreenWidth="Desktop" demandPopin="true">
+								<Text id="_IDGenText27" text="{i18n>HSalesQty}" tooltip="{i18n>HSalesQty}"></Text>
+							</Column>
+							<Column id="stableIdHAccuracy" hAlign="Right" minScreenWidth="Desktop" demandPopin="true">
+								<Text id="_IDGenText28" text="{i18n>HAccuracy}" tooltip="{i18n>HAccuracy}"></Text>
+							</Column>
+							<Column id="stableIdHFQuantity" hAlign="Right" minScreenWidth="Desktop" demandPopin="true">
+								<Text id="_IDGenText29" text="{i18n>HFQuantity}" tooltip="{i18n>HFQuantity}"/>
+							</Column>
+							<Column id="stableIdHFAccuracy" hAlign="Right" minScreenWidth="Desktop" demandPopin="true">
+								<Text id="_IDGenText30" text="{i18n>HFAccuracy}" tooltip="{i18n>HFAccuracy}"/>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem id="_IDGenColumnListItem" type="Active">
+								<cells>
+									<ObjectIdentifier id="_IDGenObjectIdentifier" title="{PlndIndepRqmtPeriod}"/>
+									<Text id="_IDGenText31" text="{UnitOfMeasure}"/>
+									<Text id="_IDGenText32" text="{PlannedQuantity}"/>
+									<Text id="_IDGenText33" text="{WithdrawalQuantity}"/>
+									<Text id="_IDGenText34" text="{SalesVolumeQuantity}"/>
+									<Text id="_IDGenText35" text="{DemandForecastAccuracyPercent}"/>
+									<Text id="_IDGenText36" text="{ForecastQuantity}"/>
+									<Text id="_IDGenText37" text="{PlndIndepRqmtForecastAccPct}"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</container:content>
+			</container:ChartContainerContent>
+			<container:ChartContainerContent id="_IDGenChartContainerContent2" icon="sap-icon://vertical-bullet-chart" title="{i18n>ChartView}">
+				<container:content>
+					<viz:Popover id="idPopOver"></viz:Popover>
+					<viz:VizFrame id="idVizFrame" uiConfig="{applicationSet:'fiori'}" height="500px" width="100%" vizType='vertical_bullet'>
+						<viz:dataset>
+							<viz.data:FlattenedDataset id="_IDGenFlattenedDataset" data="{/results}">
+								<viz.data:dimensions>
+									<viz.data:DimensionDefinition id="_IDGenDimensionDefinition" name="Period" value="{PlndIndepRqmtPeriod}"/>
+								</viz.data:dimensions>
+								<viz.data:measures>
+									<viz.data:MeasureDefinition id="_IDGenMeasureDefinition" name="Actual" value="{SalesVolumeQuantity}"/>
+									<viz.data:MeasureDefinition id="_IDGenMeasureDefinition1" name="PIRs" value="{PlannedQuantity}"/>
+								</viz.data:measures>
+							</viz.data:FlattenedDataset>
+						</viz:dataset>
+						<viz:feeds>
+							<viz.feeds:FeedItem id="feedActualValues" uid="actualValues" type="Measure" values="Actual"/>
+							<viz.feeds:FeedItem id="feedTargetValues" uid="targetValues" type="Measure" values="PIRs"/>
+							<viz.feeds:FeedItem id="feedCategoryAxis" uid="categoryAxis" type="Dimension" values="Period"/>
+						</viz:feeds>
+					</viz:VizFrame>
+				</container:content>
+			</container:ChartContainerContent>
+		</container:content>
+	</container:ChartContainer>
+	<Button id="editButton" type="Transparent" press="onEdit" visible="false"/>
+	<Button id="saveButton" type="Transparent" press="onSave" visible="false"/>
+	<Button id="cancelButton" type="Transparent" press="onCancel" visible="false"/>
+</core:View>

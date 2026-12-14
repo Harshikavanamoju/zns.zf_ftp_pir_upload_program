@@ -1,0 +1,867 @@
+<?xml version="1.0" encoding="UTF-8"?><edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+<!--
+
+    Copyright (C) 2009-2024 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Communication" Namespace="com.sap.vocabularies.Communication.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Aggregation" Namespace="Org.OData.Aggregation.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="PersonalData" Namespace="com.sap.vocabularies.PersonalData.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Analytics" Namespace="com.sap.vocabularies.Analytics.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Measures" Namespace="Org.OData.Measures.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="PP_FCDM_MASS_MAINT" sap:schema-version="1" xml:lang="en">
+			<EntityType Name="Excel_Upload" m:HasStream="true" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Filename"/>
+					<PropertyRef Name="Value"/>
+					<PropertyRef Name="Mimetype"/>
+				</Key>
+				<Property MaxLength="100" Name="Filename" Nullable="false" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Character 100" sap:sortable="false" sap:unicode="false" sap:updatable="false"/>
+				<Property Name="Value" Nullable="false" Type="Edm.Binary" sap:creatable="false" sap:filterable="false" sap:label="Binary String" sap:sortable="false" sap:unicode="false" sap:updatable="false"/>
+				<Property MaxLength="100" Name="Mimetype" Nullable="false" Type="Edm.String" sap:creatable="false" sap:filterable="false" sap:label="Character 100" sap:sortable="false" sap:unicode="false" sap:updatable="false"/>
+			</EntityType>
+			<EntityType Name="f" sap:content-version="1" sap:label="Planned Independent Requirement Item API View">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+					<PropertyRef Name="PlndIndepRqmtVersion"/>
+					<PropertyRef Name="RequirementPlan"/>
+					<PropertyRef Name="RequirementSegment"/>
+					<PropertyRef Name="PlndIndepRqmtPeriod"/>
+					<PropertyRef Name="PeriodType"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="2" Name="PlndIndepRqmtVersion" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="10" Name="RequirementPlan" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="40" Name="RequirementSegment" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="8" Name="PlndIndepRqmtPeriod" Nullable="false" Type="Edm.String" sap:label="Period"/>
+				<Property MaxLength="1" Name="PeriodType" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Period Indicator"/>
+				<Property Name="PlndIndepRqmtPeriodStartDate" Precision="0" Type="Edm.DateTime" sap:display-format="Date" sap:label="Working Day Date"/>
+				<Property MaxLength="12" Name="PlndIndepRqmtInternalID" Type="Edm.String" sap:display-format="NonNegative" sap:label="Indep. Rqmts Pointer"/>
+				<Property MaxLength="1" Name="PlndIndepRqmtIsActive" Type="Edm.String"/>
+				<Property Name="WorkingDayDate" Precision="0" Type="Edm.DateTime" sap:display-format="Date" sap:label="Working Day Date"/>
+				<Property Name="PlannedQuantity" Precision="14" Scale="3" Type="Edm.Decimal" sap:unit="UnitOfMeasure"/>
+				<Property Name="WithdrawalQuantity" Precision="13" Scale="3" Type="Edm.Decimal" sap:label="Withdrawal Quantity" sap:unit="UnitOfMeasure"/>
+				<Property MaxLength="3" Name="UnitOfMeasure" Type="Edm.String" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+				<Property MaxLength="12" Name="LastChangedByUser" Type="Edm.String" sap:display-format="UpperCase" sap:label="Changed By"/>
+				<Property Name="LastChangeDate" Precision="0" Type="Edm.DateTime" sap:display-format="Date" sap:label="Last Change"/>
+				<Property Name="PlndIndepRqmtLastChgdDateTime" Precision="7" Type="Edm.DateTimeOffset" sap:label="Time Stamp"/>
+				<NavigationProperty FromRole="FromRole_assoc_923EF03B2769DC8F2403DC3BA4F7D123" Name="to_PlndIndepRqmt" Relationship="PP_FCDM_MASS_MAINT.assoc_923EF03B2769DC8F2403DC3BA4F7D123" ToRole="ToRole_assoc_923EF03B2769DC8F2403DC3BA4F7D123"/>
+			</EntityType>
+			<EntityType Name="MaterialVHSetType" sap:content-version="1" sap:label="Material Value Help">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+					<PropertyRef Name="PlndIndepRqmtVersion"/>
+					<PropertyRef Name="RequirementPlan"/>
+					<PropertyRef Name="RequirementSegment"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String" sap:label="MRP Area"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String" sap:label="Requirement Type"/>
+				<Property MaxLength="2" Name="PlndIndepRqmtVersion" Nullable="false" Type="Edm.String" sap:label="Requirement Version"/>
+				<Property MaxLength="10" Name="RequirementPlan" Nullable="false" Type="Edm.String" sap:label="Requirement Plan"/>
+				<Property MaxLength="40" Name="RequirementSegment" Nullable="false" Type="Edm.String" sap:label="Requirement Segment"/>
+				<Property MaxLength="40" Name="ProductDescription" Type="Edm.String" sap:label="Material Description"/>
+			</EntityType>
+			<EntityType Name="MRPAreaVHSetType" sap:content-version="1" sap:label="MRP Area Search Help">
+				<Key>
+					<PropertyRef Name="MRPArea"/>
+				</Key>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP Area" sap:text="MRPAreaText"/>
+				<Property MaxLength="4" Name="Plant" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="40" Name="MRPAreaText" Type="Edm.String" sap:label="MRP Area Text"/>
+			</EntityType>
+			<EntityType Name="MRPControllerVHSetType" sap:content-version="1" sap:label="MRP Controller Search Help">
+				<Key>
+					<PropertyRef Name="MRPController"/>
+				</Key>
+				<Property MaxLength="3" Name="MRPController" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP controller" sap:text="MRPControllerName"/>
+				<Property MaxLength="4" Name="Plant" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="18" Name="MRPControllerName" Type="Edm.String" sap:label="MRP controller name"/>
+			</EntityType>
+			<EntityType Name="MRPVersionVHSetType" sap:content-version="1" sap:label="MRP Version Search Help">
+				<Key>
+					<PropertyRef Name="Version"/>
+				</Key>
+				<Property MaxLength="2" Name="Version" Nullable="false" Type="Edm.String" sap:text="DmndFcstVersionText"/>
+				<Property MaxLength="25" Name="DmndFcstVersionText" Type="Edm.String"/>
+			</EntityType>
+			<EntityType Name="PlannedIndepRqmtType" sap:content-version="1" sap:label="Key Figures for Demand Forecast">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+					<PropertyRef Name="PlndIndepRqmtVersion"/>
+					<PropertyRef Name="RequirementPlan"/>
+					<PropertyRef Name="RequirementSegment"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material" sap:value-list="standard"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant" sap:text="PlantName" sap:value-list="fixed-values"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String" sap:label="MRP Area" sap:text="MRPAreaText" sap:value-list="standard"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String" sap:label="Requirements Type" sap:text="RequirementTypeName" sap:value-list="standard"/>
+				<Property MaxLength="2" Name="PlndIndepRqmtVersion" Nullable="false" Type="Edm.String" sap:label="Version" sap:text="DmndFcstVersionText" sap:value-list="fixed-values"/>
+				<Property MaxLength="10" Name="RequirementPlan" Nullable="false" Type="Edm.String" sap:label="Requirement Plan"/>
+				<Property MaxLength="40" Name="RequirementSegment" Nullable="false" Type="Edm.String" sap:label="Requirement Segment"/>
+				<Property Name="RequirementPlanIsExternal" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="External Plan"/>
+				<Property MaxLength="12" Name="PlndIndepRqmtInternalID" Type="Edm.String" sap:display-format="NonNegative" sap:label="Indep. Rqmts Pointer"/>
+				<Property MaxLength="60" Name="PlndIndepRqmtVersionActiveText" Type="Edm.String" sap:label="Short Descript."/>
+				<Property MaxLength="1" Name="PlndIndepRqmtIsActive" Type="Edm.String" sap:label="Version Active" sap:text="PlndIndepRqmtVersionActiveText" sap:value-list="fixed-values"/>
+				<Property Name="PlndIndepRqmtLastChgdDateTime" Precision="7" Type="Edm.DateTimeOffset" sap:label="Time Stamp"/>
+				<Property Name="ChangedDate" Precision="0" Type="Edm.DateTime" sap:display-format="Date" sap:filter-restriction="interval" sap:label="Last Modified Date" sap:quickinfo="Changed Date"/>
+				<Property MaxLength="1" Name="PeriodType" Type="Edm.String" sap:display-format="UpperCase" sap:label="Period Indicator" sap:text="PeriodTypeText"/>
+				<Property MaxLength="3" Name="UnitOfMeasure" Type="Edm.String" sap:label="Unit Of Measure" sap:semantics="unit-of-measure"/>
+				<Property MaxLength="40" Name="ProductName" Type="Edm.String" sap:label="Material Description"/>
+				<Property MaxLength="3" Name="MRPController" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP Controller" sap:text="MRPControllerName" sap:value-list="standard"/>
+				<Property MaxLength="20" Name="DemandForecastAccuracyPercent" Type="Edm.String" sap:label="Accuracy - Current Period" sap:unit="MaterialBaseUnit"/>
+				<Property MaxLength="20" Name="DmndFcstAccuracyLastMonthPct" Type="Edm.String" sap:label="Accuracy - Last Month" sap:unit="MaterialBaseUnit"/>
+				<Property MaxLength="20" Name="DmndFcstAccuracyLastQuarterPct" Type="Edm.String" sap:label="Accuracy - Last Quarter" sap:unit="MaterialBaseUnit"/>
+				<Property MaxLength="20" Name="DmndFcstAccuracyLastWeekPct" Type="Edm.String" sap:label="Accuracy - Last Week" sap:unit="MaterialBaseUnit"/>
+				<Property MaxLength="20" Name="NumberOfForecasts" Type="Edm.String" sap:label="Reach"/>
+				<Property Name="Criticality" Type="Edm.Byte"/>
+				<Property MaxLength="3" Name="MaterialBaseUnit" Type="Edm.String" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+				<Property MaxLength="20" Name="PeriodTypeText" Type="Edm.String" sap:label="Period Indicator"/>
+				<Property MaxLength="37" Name="PlantName" Type="Edm.String"/>
+				<Property MaxLength="40" Name="MRPAreaText" Type="Edm.String" sap:label="MRP Area Text"/>
+				<Property MaxLength="25" Name="DmndFcstVersionText" Type="Edm.String"/>
+				<Property MaxLength="18" Name="MRPControllerName" Type="Edm.String" sap:label="MRP controller name"/>
+				<Property MaxLength="30" Name="RequirementTypeName" Type="Edm.String" sap:label="Requirements type"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtRqmtType" Type="Edm.String" sap:display-format="UpperCase" sap:label="Requirements type"/>
+				<Property MaxLength="30" Name="PlndIndepRqmtTypeDescription" Type="Edm.String" sap:label="Requirements type"/>
+				<Property MaxLength="2" Name="Version" Type="Edm.String" sap:display-format="UpperCase" sap:label="Version"/>
+				<Property MaxLength="20" Name="PlndIndepRqmtVersionText" Type="Edm.String" sap:label="Version text"/>
+				<NavigationProperty FromRole="FromRole_assoc_C162B22D90505B067DB9F24529135CB6" Name="to_AreaOfRespySearchHelp" Relationship="PP_FCDM_MASS_MAINT.assoc_C162B22D90505B067DB9F24529135CB6" ToRole="ToRole_assoc_C162B22D90505B067DB9F24529135CB6"/>
+				<NavigationProperty FromRole="FromRole_assoc_8A1ACE1B706D200081AD35FD1E72173E" Name="to_MRPAreaSearchHelp" Relationship="PP_FCDM_MASS_MAINT.assoc_8A1ACE1B706D200081AD35FD1E72173E" ToRole="ToRole_assoc_8A1ACE1B706D200081AD35FD1E72173E"/>
+				<NavigationProperty FromRole="FromRole_assoc_7EA395DEE0BA40FCB70163BB8C3D484E" Name="to_MRPControllerSearchHelp" Relationship="PP_FCDM_MASS_MAINT.assoc_7EA395DEE0BA40FCB70163BB8C3D484E" ToRole="ToRole_assoc_7EA395DEE0BA40FCB70163BB8C3D484E"/>
+				<NavigationProperty FromRole="FromRole_assoc_5F7782B9CC7031593110BD11114DE755" Name="to_PlndIndepRqmtCht" Relationship="PP_FCDM_MASS_MAINT.assoc_5F7782B9CC7031593110BD11114DE755" ToRole="ToRole_assoc_5F7782B9CC7031593110BD11114DE755"/>
+				<NavigationProperty FromRole="FromRole_assoc_535E245D31C2ACAF517D8B6123E969BE" Name="to_PlndIndepRqmtItem" Relationship="PP_FCDM_MASS_MAINT.assoc_535E245D31C2ACAF517D8B6123E969BE" ToRole="ToRole_assoc_535E245D31C2ACAF517D8B6123E969BE"/>
+				<NavigationProperty FromRole="FromRole_assoc_C19C71B794144B016A9BE822CAA9AB41" Name="to_PlndIndepRqmtMatVH" Relationship="PP_FCDM_MASS_MAINT.assoc_C19C71B794144B016A9BE822CAA9AB41" ToRole="ToRole_assoc_C19C71B794144B016A9BE822CAA9AB41"/>
+				<NavigationProperty FromRole="FromRole_assoc_8C1C13C1F5290697BF33D3D8DDABD06C" Name="to_PlndIndepRqmtTypeValHelp" Relationship="PP_FCDM_MASS_MAINT.assoc_8C1C13C1F5290697BF33D3D8DDABD06C" ToRole="ToRole_assoc_8C1C13C1F5290697BF33D3D8DDABD06C"/>
+				<NavigationProperty FromRole="FromRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" Name="to_PlnIndepRqmtObject" Relationship="PP_FCDM_MASS_MAINT.assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" ToRole="ToRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC"/>
+				<NavigationProperty FromRole="FromRole_assoc_D373CC6BB3F5DACEDFC554B92011000A" Name="to_RqmtSegment" Relationship="PP_FCDM_MASS_MAINT.assoc_D373CC6BB3F5DACEDFC554B92011000A" ToRole="ToRole_assoc_D373CC6BB3F5DACEDFC554B92011000A"/>
+				<NavigationProperty FromRole="FromRole_assoc_A325D880EB285048F7F8AC51E82E0C1A" Name="to_RqmtType" Relationship="PP_FCDM_MASS_MAINT.assoc_A325D880EB285048F7F8AC51E82E0C1A" ToRole="ToRole_assoc_A325D880EB285048F7F8AC51E82E0C1A"/>
+				<NavigationProperty FromRole="FromRole_assoc_BD02BDEE49180AA9A95B4F7E75B5538A" Name="to_RqmtVersion" Relationship="PP_FCDM_MASS_MAINT.assoc_BD02BDEE49180AA9A95B4F7E75B5538A" ToRole="ToRole_assoc_BD02BDEE49180AA9A95B4F7E75B5538A"/>
+				<NavigationProperty FromRole="FromRole_assoc_4501EA74D8BE41ABEC1A190EF602C2D1" Name="to_SalesForecast" Relationship="PP_FCDM_MASS_MAINT.assoc_4501EA74D8BE41ABEC1A190EF602C2D1" ToRole="ToRole_assoc_4501EA74D8BE41ABEC1A190EF602C2D1"/>
+				<NavigationProperty FromRole="FromRole_assoc_4ACF238733EF771C69FBFD9F36AE6EEE" Name="to_VersionSearchHelp" Relationship="PP_FCDM_MASS_MAINT.assoc_4ACF238733EF771C69FBFD9F36AE6EEE" ToRole="ToRole_assoc_4ACF238733EF771C69FBFD9F36AE6EEE"/>
+			</EntityType>
+			<EntityType Name="PlannedIndepRqmtObjType" sap:content-version="1" sap:label="PIR Material object page">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+					<PropertyRef Name="PlndIndepRqmtVersion"/>
+					<PropertyRef Name="RequirementPlan"/>
+					<PropertyRef Name="RequirementSegment"/>
+					<PropertyRef Name="PlndIndepRqmtPeriod"/>
+					<PropertyRef Name="PeriodType"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="2" Name="PlndIndepRqmtVersion" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="10" Name="RequirementPlan" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="40" Name="RequirementSegment" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="8" Name="PlndIndepRqmtPeriod" Nullable="false" Type="Edm.String" sap:label="Planning Period"/>
+				<Property MaxLength="1" Name="PeriodType" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Period Indicator"/>
+				<Property Name="PlannedQuantity" Precision="14" Scale="3" Type="Edm.Decimal" sap:label="Planned Quantity" sap:unit="UnitOfMeasure"/>
+				<Property Name="SalesVolumeQuantity" Precision="18" Scale="3" Type="Edm.Decimal" sap:label="Sales Quantity" sap:unit="UnitOfMeasure"/>
+				<Property Name="DemandForecastAccuracyPercent" Precision="17" Scale="0" Type="Edm.Decimal" sap:label="Accuracy" sap:unit="MaterialBaseUnit"/>
+				<Property Name="ForecastQuantity" Precision="13" Scale="3" Type="Edm.Decimal" sap:filterable="false" sap:label="Forecast Quantity" sap:sortable="false" sap:unit="UnitOfMeasure"/>
+				<Property Name="PlndIndepRqmtForecastAccPct" Precision="17" Scale="0" Type="Edm.Decimal" sap:label="Forecast Accuracy" sap:unit="MaterialBaseUnit"/>
+				<Property MaxLength="3" Name="MaterialBaseUnit" Type="Edm.String" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+				<Property MaxLength="3" Name="UnitOfMeasure" Type="Edm.String" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+				<NavigationProperty FromRole="FromRole_assoc_04455D0913780B88CC3FFD7ED6A250BB" Name="to_PlndIndepRqmt" Relationship="PP_FCDM_MASS_MAINT.assoc_04455D0913780B88CC3FFD7ED6A250BB" ToRole="ToRole_assoc_04455D0913780B88CC3FFD7ED6A250BB"/>
+			</EntityType>
+			<EntityType Name="SalesForecastChartSetType" sap:content-version="1" sap:label="Sales vs Forecast Chart">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+					<PropertyRef Name="PlndIndepRqmtVersion"/>
+					<PropertyRef Name="RequirementPlan"/>
+					<PropertyRef Name="RequirementSegment"/>
+					<PropertyRef Name="PlndIndepRqmtPeriod"/>
+					<PropertyRef Name="PeriodType"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="2" Name="PlndIndepRqmtVersion" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="10" Name="RequirementPlan" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="40" Name="RequirementSegment" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="8" Name="PlndIndepRqmtPeriod" Nullable="false" Type="Edm.String" sap:label="Period"/>
+				<Property MaxLength="1" Name="PeriodType" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Period Indicator"/>
+				<Property Name="ForecastQuantity" Precision="13" Scale="3" Type="Edm.Decimal" sap:filterable="false" sap:label="Forecast Quantity" sap:sortable="false" sap:unit="UnitOfMeasure"/>
+				<Property Name="SalesVolumeQuantity" Precision="18" Scale="3" Type="Edm.Decimal" sap:label="Sales Quantity" sap:unit="UnitOfMeasure"/>
+				<Property Name="PlannedQuantity" Precision="14" Scale="3" Type="Edm.Decimal" sap:label="Planned Quantity" sap:unit="UnitOfMeasure"/>
+				<Property MaxLength="3" Name="UnitOfMeasure" Type="Edm.String" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+				<NavigationProperty FromRole="FromRole_assoc_E7C53097D670533B11FD9B8306DDAFCE" Name="to_PlndIndepRqmt" Relationship="PP_FCDM_MASS_MAINT.assoc_E7C53097D670533B11FD9B8306DDAFCE" ToRole="ToRole_assoc_E7C53097D670533B11FD9B8306DDAFCE"/>
+			</EntityType>
+			<EntityType Name="PlannedIndepRqmtForecastType" sap:content-version="1" sap:label="Sales Forecast">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+					<PropertyRef Name="PlndIndepRqmtVersion"/>
+					<PropertyRef Name="RequirementPlan"/>
+					<PropertyRef Name="RequirementSegment"/>
+					<PropertyRef Name="PlndIndepRqmtPeriod"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="2" Name="PlndIndepRqmtVersion" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="10" Name="RequirementPlan" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="40" Name="RequirementSegment" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="8" Name="PlndIndepRqmtPeriod" Nullable="false" Type="Edm.String" sap:label="Period"/>
+				<Property MaxLength="1" Name="PeriodType" Type="Edm.String" sap:display-format="UpperCase" sap:label="Period Indicator"/>
+				<Property MaxLength="3" Name="UnitOfMeasure" Type="Edm.String" sap:creatable="false" sap:label="Unit Of Measure" sap:semantics="unit-of-measure" sap:updatable="false"/>
+				<Property MaxLength="8" Name="PlndIndepRqmtSlsPlanPeriod" Type="Edm.String" sap:label="Period"/>
+				<Property Name="SalesVolumeQuantity" Precision="18" Scale="3" Type="Edm.Decimal"/>
+				<Property MaxLength="8" Name="ForecastPeriod" Type="Edm.String" sap:filterable="false" sap:sortable="false"/>
+				<Property Name="ForecastQuantity" Precision="13" Scale="3" Type="Edm.Decimal" sap:filterable="false" sap:sortable="false" sap:unit="UnitOfMeasure"/>
+				<NavigationProperty FromRole="FromRole_assoc_D508A22805D806FA2C56DB8FAE9CCBC4" Name="to_PlndIndepRqmt" Relationship="PP_FCDM_MASS_MAINT.assoc_D508A22805D806FA2C56DB8FAE9CCBC4" ToRole="ToRole_assoc_D508A22805D806FA2C56DB8FAE9CCBC4"/>
+			</EntityType>
+			<EntityType Name="AreaOfResponsibilitySetType" sap:content-version="1" sap:label="AoR Search Help">
+				<Key>
+					<PropertyRef Name="Plant"/>
+				</Key>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant" sap:text="PlantName"/>
+				<Property MaxLength="3" Name="MRPController" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP controller"/>
+				<Property MaxLength="37" Name="PlantName" Type="Edm.String"/>
+			</EntityType>
+			<EntityType Name="PlannedIndepRqmtTypeType" sap:content-version="1" sap:label="Planned Independent Requirement Type">
+				<Key>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+				</Key>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Requirements type"/>
+				<Property MaxLength="30" Name="RequirementTypeName" Type="Edm.String" sap:label="Requirements type"/>
+			</EntityType>
+			<EntityType Name="RequirementSegmentType" sap:content-version="1" sap:label="Planned Independent Requirement Segment">
+				<Key>
+					<PropertyRef Name="Product"/>
+					<PropertyRef Name="Plant"/>
+					<PropertyRef Name="MRPArea"/>
+				</Key>
+				<Property MaxLength="40" Name="Product" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material"/>
+				<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+				<Property MaxLength="10" Name="MRPArea" Nullable="false" Type="Edm.String"/>
+				<Property MaxLength="4" Name="AuthorizationGroup" Type="Edm.String" sap:display-format="UpperCase" sap:label="Authorization Group"/>
+				<Property MaxLength="8" Name="PlndIndepRqmtSegmentStrategy" Type="Edm.String" sap:display-format="UpperCase" sap:label="Seg. Strategy"/>
+				<Property MaxLength="40" Name="PlndIndepRqmtSegment" Type="Edm.String" sap:display-format="UpperCase" sap:label="Segmentation Value"/>
+				<Property MaxLength="140" Name="PlndIndepRqmtSegmentationText" Type="Edm.String" sap:display-format="UpperCase" sap:label="Short Text"/>
+			</EntityType>
+			<EntityType Name="I_PlndIndepRqmtTypeValHelpType" sap:content-version="1" sap:label="Value Help for Requirements Type">
+				<Key>
+					<PropertyRef Name="PlndIndepRqmtType"/>
+				</Key>
+				<Property MaxLength="4" Name="PlndIndepRqmtType" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Requirements type" sap:text="RequirementTypeName"/>
+				<Property MaxLength="30" Name="RequirementTypeName" Type="Edm.String" sap:label="Requirements type"/>
+			</EntityType>
+			<EntityType Name="PlannedIndepRqmtVersionType" sap:content-version="1" sap:label="PIR Requriment Version Text View">
+				<Key>
+					<PropertyRef Name="Version"/>
+				</Key>
+				<Property MaxLength="2" Name="Version" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Version"/>
+				<Property MaxLength="20" Name="PlndIndepRqmtVersionText" Type="Edm.String" sap:label="Version text"/>
+			</EntityType>
+			<EntityType Name="VersionActiveVHType" sap:content-version="1" sap:label="Planned Independent Requirement Version Active Value help" sap:value-list="true">
+				<Key>
+					<PropertyRef Name="PlndIndepRqmtIsActive"/>
+					<PropertyRef Name="Language"/>
+				</Key>
+				<Property MaxLength="1" Name="PlndIndepRqmtIsActive" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Active" sap:text="PlndIndepRqmtVersionActiveText"/>
+				<Property MaxLength="2" Name="Language" Nullable="false" Type="Edm.String" sap:label="Lang."/>
+				<Property MaxLength="60" Name="PlndIndepRqmtVersionActiveText" Type="Edm.String" sap:label="Short Descript."/>
+			</EntityType>
+			<Association Name="assoc_923EF03B2769DC8F2403DC3BA4F7D123" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_923EF03B2769DC8F2403DC3BA4F7D123" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtItemType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_923EF03B2769DC8F2403DC3BA4F7D123" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+			</Association>
+			<Association Name="assoc_E7C53097D670533B11FD9B8306DDAFCE" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_E7C53097D670533B11FD9B8306DDAFCE" Type="PP_FCDM_MASS_MAINT.SalesForecastChartSetType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_E7C53097D670533B11FD9B8306DDAFCE" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+			</Association>
+			<Association Name="assoc_C162B22D90505B067DB9F24529135CB6" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_C162B22D90505B067DB9F24529135CB6" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_C162B22D90505B067DB9F24529135CB6" Type="PP_FCDM_MASS_MAINT.AreaOfResponsibilitySetType"/>
+			</Association>
+			<Association Name="assoc_8A1ACE1B706D200081AD35FD1E72173E" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_8A1ACE1B706D200081AD35FD1E72173E" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_8A1ACE1B706D200081AD35FD1E72173E" Type="PP_FCDM_MASS_MAINT.MRPAreaVHSetType"/>
+			</Association>
+			<Association Name="assoc_7EA395DEE0BA40FCB70163BB8C3D484E" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_7EA395DEE0BA40FCB70163BB8C3D484E" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_7EA395DEE0BA40FCB70163BB8C3D484E" Type="PP_FCDM_MASS_MAINT.MRPControllerVHSetType"/>
+			</Association>
+			<Association Name="assoc_5F7782B9CC7031593110BD11114DE755" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_5F7782B9CC7031593110BD11114DE755" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="*" Role="ToRole_assoc_5F7782B9CC7031593110BD11114DE755" Type="PP_FCDM_MASS_MAINT.SalesForecastChartSetType"/>
+			</Association>
+			<Association Name="assoc_535E245D31C2ACAF517D8B6123E969BE" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_535E245D31C2ACAF517D8B6123E969BE" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType">
+					<OnDelete Action="Cascade"/>
+				</End>
+				<End Multiplicity="*" Role="ToRole_assoc_535E245D31C2ACAF517D8B6123E969BE" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtItemType"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_assoc_535E245D31C2ACAF517D8B6123E969BE">
+						<PropertyRef Name="RequirementSegment"/>
+						<PropertyRef Name="RequirementPlan"/>
+						<PropertyRef Name="PlndIndepRqmtVersion"/>
+						<PropertyRef Name="PlndIndepRqmtType"/>
+						<PropertyRef Name="MRPArea"/>
+						<PropertyRef Name="Plant"/>
+						<PropertyRef Name="Product"/>
+					</Principal>
+					<Dependent Role="ToRole_assoc_535E245D31C2ACAF517D8B6123E969BE">
+						<PropertyRef Name="RequirementSegment"/>
+						<PropertyRef Name="RequirementPlan"/>
+						<PropertyRef Name="PlndIndepRqmtVersion"/>
+						<PropertyRef Name="PlndIndepRqmtType"/>
+						<PropertyRef Name="MRPArea"/>
+						<PropertyRef Name="Plant"/>
+						<PropertyRef Name="Product"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="assoc_C19C71B794144B016A9BE822CAA9AB41" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_C19C71B794144B016A9BE822CAA9AB41" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_C19C71B794144B016A9BE822CAA9AB41" Type="PP_FCDM_MASS_MAINT.MaterialVHSetType"/>
+			</Association>
+			<Association Name="assoc_8C1C13C1F5290697BF33D3D8DDABD06C" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_8C1C13C1F5290697BF33D3D8DDABD06C" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_8C1C13C1F5290697BF33D3D8DDABD06C" Type="PP_FCDM_MASS_MAINT.I_PlndIndepRqmtTypeValHelpType"/>
+			</Association>
+			<Association Name="assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType">
+					<OnDelete Action="Cascade"/>
+				</End>
+				<End Multiplicity="*" Role="ToRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtObjType"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC">
+						<PropertyRef Name="RequirementSegment"/>
+						<PropertyRef Name="RequirementPlan"/>
+						<PropertyRef Name="PlndIndepRqmtVersion"/>
+						<PropertyRef Name="PlndIndepRqmtType"/>
+						<PropertyRef Name="MRPArea"/>
+						<PropertyRef Name="Plant"/>
+						<PropertyRef Name="Product"/>
+					</Principal>
+					<Dependent Role="ToRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC">
+						<PropertyRef Name="RequirementSegment"/>
+						<PropertyRef Name="RequirementPlan"/>
+						<PropertyRef Name="PlndIndepRqmtVersion"/>
+						<PropertyRef Name="PlndIndepRqmtType"/>
+						<PropertyRef Name="MRPArea"/>
+						<PropertyRef Name="Plant"/>
+						<PropertyRef Name="Product"/>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="assoc_D373CC6BB3F5DACEDFC554B92011000A" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_D373CC6BB3F5DACEDFC554B92011000A" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_D373CC6BB3F5DACEDFC554B92011000A" Type="PP_FCDM_MASS_MAINT.RequirementSegmentType"/>
+			</Association>
+			<Association Name="assoc_A325D880EB285048F7F8AC51E82E0C1A" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_A325D880EB285048F7F8AC51E82E0C1A" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_A325D880EB285048F7F8AC51E82E0C1A" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtTypeType"/>
+			</Association>
+			<Association Name="assoc_BD02BDEE49180AA9A95B4F7E75B5538A" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_BD02BDEE49180AA9A95B4F7E75B5538A" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_BD02BDEE49180AA9A95B4F7E75B5538A" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtVersionType"/>
+			</Association>
+			<Association Name="assoc_4501EA74D8BE41ABEC1A190EF602C2D1" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_4501EA74D8BE41ABEC1A190EF602C2D1" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="*" Role="ToRole_assoc_4501EA74D8BE41ABEC1A190EF602C2D1" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtForecastType"/>
+			</Association>
+			<Association Name="assoc_4ACF238733EF771C69FBFD9F36AE6EEE" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_4ACF238733EF771C69FBFD9F36AE6EEE" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_4ACF238733EF771C69FBFD9F36AE6EEE" Type="PP_FCDM_MASS_MAINT.MRPVersionVHSetType"/>
+			</Association>
+			<Association Name="assoc_D508A22805D806FA2C56DB8FAE9CCBC4" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_D508A22805D806FA2C56DB8FAE9CCBC4" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtForecastType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_D508A22805D806FA2C56DB8FAE9CCBC4" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+			</Association>
+			<Association Name="assoc_04455D0913780B88CC3FFD7ED6A250BB" sap:content-version="1">
+				<End Multiplicity="1" Role="FromRole_assoc_04455D0913780B88CC3FFD7ED6A250BB" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtObjType"/>
+				<End Multiplicity="1" Role="ToRole_assoc_04455D0913780B88CC3FFD7ED6A250BB" Type="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType"/>
+			</Association>
+			<EntityContainer Name="PP_FCDM_MASS_MAINT_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.Excel_Upload" Name="Excel_Upload" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:pageable="false" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.PlannedIndepRqmtItemType" Name="PlannedIndepRqmtItem" sap:content-version="1" sap:deletable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.MaterialVHSetType" Name="MaterialVHSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.MRPAreaVHSetType" Name="MRPAreaVHSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.MRPControllerVHSetType" Name="MRPControllerVHSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.MRPVersionVHSetType" Name="MRPVersionVHSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType" Name="PlannedIndepRqmt" sap:content-version="1" sap:deletable="false" sap:searchable="true" sap:semantics="fixed-values"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.PlannedIndepRqmtObjType" Name="PlannedIndepRqmtObj" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.SalesForecastChartSetType" Name="SalesForecastChartSet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.PlannedIndepRqmtForecastType" Name="PlannedIndepRqmtForecast" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.AreaOfResponsibilitySetType" Name="AreaOfResponsibilitySet" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.PlannedIndepRqmtTypeType" Name="PlannedIndepRqmtType" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.RequirementSegmentType" Name="RequirementSegment" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.I_PlndIndepRqmtTypeValHelpType" Name="I_PlndIndepRqmtTypeValHelp" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.PlannedIndepRqmtVersionType" Name="PlannedIndepRqmtVersion" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+				<EntitySet EntityType="PP_FCDM_MASS_MAINT.VersionActiveVHType" Name="VersionActiveVH" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false"/>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_A325D880EB285048F7F8AC51E82E0C1A" Name="assoc_A325D880EB285048F7F8AC51E82E0C1A" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_A325D880EB285048F7F8AC51E82E0C1A"/>
+					<End EntitySet="PlannedIndepRqmtType" Role="ToRole_assoc_A325D880EB285048F7F8AC51E82E0C1A"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_8A1ACE1B706D200081AD35FD1E72173E" Name="assoc_8A1ACE1B706D200081AD35FD1E72173E" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_8A1ACE1B706D200081AD35FD1E72173E"/>
+					<End EntitySet="MRPAreaVHSet" Role="ToRole_assoc_8A1ACE1B706D200081AD35FD1E72173E"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_8C1C13C1F5290697BF33D3D8DDABD06C" Name="assoc_8C1C13C1F5290697BF33D3D8DDABD06C" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_8C1C13C1F5290697BF33D3D8DDABD06C"/>
+					<End EntitySet="I_PlndIndepRqmtTypeValHelp" Role="ToRole_assoc_8C1C13C1F5290697BF33D3D8DDABD06C"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_5F7782B9CC7031593110BD11114DE755" Name="assoc_5F7782B9CC7031593110BD11114DE755" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_5F7782B9CC7031593110BD11114DE755"/>
+					<End EntitySet="SalesForecastChartSet" Role="ToRole_assoc_5F7782B9CC7031593110BD11114DE755"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_923EF03B2769DC8F2403DC3BA4F7D123" Name="assoc_923EF03B2769DC8F2403DC3BA4F7D123" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmtItem" Role="FromRole_assoc_923EF03B2769DC8F2403DC3BA4F7D123"/>
+					<End EntitySet="PlannedIndepRqmt" Role="ToRole_assoc_923EF03B2769DC8F2403DC3BA4F7D123"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_04455D0913780B88CC3FFD7ED6A250BB" Name="assoc_04455D0913780B88CC3FFD7ED6A250BB" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmtObj" Role="FromRole_assoc_04455D0913780B88CC3FFD7ED6A250BB"/>
+					<End EntitySet="PlannedIndepRqmt" Role="ToRole_assoc_04455D0913780B88CC3FFD7ED6A250BB"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" Name="assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC"/>
+					<End EntitySet="PlannedIndepRqmtObj" Role="ToRole_assoc_2ACC3EC8FEB8DC74B22D16C0686C67BC"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_4ACF238733EF771C69FBFD9F36AE6EEE" Name="assoc_4ACF238733EF771C69FBFD9F36AE6EEE" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_4ACF238733EF771C69FBFD9F36AE6EEE"/>
+					<End EntitySet="MRPVersionVHSet" Role="ToRole_assoc_4ACF238733EF771C69FBFD9F36AE6EEE"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_BD02BDEE49180AA9A95B4F7E75B5538A" Name="assoc_BD02BDEE49180AA9A95B4F7E75B5538A" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_BD02BDEE49180AA9A95B4F7E75B5538A"/>
+					<End EntitySet="PlannedIndepRqmtVersion" Role="ToRole_assoc_BD02BDEE49180AA9A95B4F7E75B5538A"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_D508A22805D806FA2C56DB8FAE9CCBC4" Name="assoc_D508A22805D806FA2C56DB8FAE9CCBC4" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmtForecast" Role="FromRole_assoc_D508A22805D806FA2C56DB8FAE9CCBC4"/>
+					<End EntitySet="PlannedIndepRqmt" Role="ToRole_assoc_D508A22805D806FA2C56DB8FAE9CCBC4"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_E7C53097D670533B11FD9B8306DDAFCE" Name="assoc_E7C53097D670533B11FD9B8306DDAFCE" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="SalesForecastChartSet" Role="FromRole_assoc_E7C53097D670533B11FD9B8306DDAFCE"/>
+					<End EntitySet="PlannedIndepRqmt" Role="ToRole_assoc_E7C53097D670533B11FD9B8306DDAFCE"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_D373CC6BB3F5DACEDFC554B92011000A" Name="assoc_D373CC6BB3F5DACEDFC554B92011000A" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_D373CC6BB3F5DACEDFC554B92011000A"/>
+					<End EntitySet="RequirementSegment" Role="ToRole_assoc_D373CC6BB3F5DACEDFC554B92011000A"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_C19C71B794144B016A9BE822CAA9AB41" Name="assoc_C19C71B794144B016A9BE822CAA9AB41" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_C19C71B794144B016A9BE822CAA9AB41"/>
+					<End EntitySet="MaterialVHSet" Role="ToRole_assoc_C19C71B794144B016A9BE822CAA9AB41"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_535E245D31C2ACAF517D8B6123E969BE" Name="assoc_535E245D31C2ACAF517D8B6123E969BE" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_535E245D31C2ACAF517D8B6123E969BE"/>
+					<End EntitySet="PlannedIndepRqmtItem" Role="ToRole_assoc_535E245D31C2ACAF517D8B6123E969BE"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_4501EA74D8BE41ABEC1A190EF602C2D1" Name="assoc_4501EA74D8BE41ABEC1A190EF602C2D1" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_4501EA74D8BE41ABEC1A190EF602C2D1"/>
+					<End EntitySet="PlannedIndepRqmtForecast" Role="ToRole_assoc_4501EA74D8BE41ABEC1A190EF602C2D1"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_C162B22D90505B067DB9F24529135CB6" Name="assoc_C162B22D90505B067DB9F24529135CB6" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_C162B22D90505B067DB9F24529135CB6"/>
+					<End EntitySet="AreaOfResponsibilitySet" Role="ToRole_assoc_C162B22D90505B067DB9F24529135CB6"/>
+				</AssociationSet>
+				<AssociationSet Association="PP_FCDM_MASS_MAINT.assoc_7EA395DEE0BA40FCB70163BB8C3D484E" Name="assoc_7EA395DEE0BA40FCB70163BB8C3D484E" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:updatable="false">
+					<End EntitySet="PlannedIndepRqmt" Role="FromRole_assoc_7EA395DEE0BA40FCB70163BB8C3D484E"/>
+					<End EntitySet="MRPControllerVHSet" Role="ToRole_assoc_7EA395DEE0BA40FCB70163BB8C3D484E"/>
+				</AssociationSet>
+			</EntityContainer>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/Product">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="Material Value Help"/>
+						<PropertyValue Property="CollectionPath" String="MaterialVHSet"/>
+						<PropertyValue Bool="true" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Product"/>
+									<PropertyValue Property="ValueListProperty" String="Product"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+									<PropertyValue Property="ValueListProperty" String="Plant"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="MRPArea"/>
+									<PropertyValue Property="ValueListProperty" String="MRPArea"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="PlndIndepRqmtType"/>
+									<PropertyValue Property="ValueListProperty" String="PlndIndepRqmtType"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="PlndIndepRqmtVersion"/>
+									<PropertyValue Property="ValueListProperty" String="PlndIndepRqmtVersion"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="RequirementPlan"/>
+									<PropertyValue Property="ValueListProperty" String="RequirementPlan"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="RequirementSegment"/>
+									<PropertyValue Property="ValueListProperty" String="RequirementSegment"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="ProductDescription"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/Plant">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="AoR Search Help"/>
+						<PropertyValue Property="CollectionPath" String="AreaOfResponsibilitySet"/>
+						<PropertyValue Bool="true" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+									<PropertyValue Property="ValueListProperty" String="Plant"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="MRPController"/>
+									<PropertyValue Property="ValueListProperty" String="MRPController"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="PlantName"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/MRPArea">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="MRP Area Search Help"/>
+						<PropertyValue Property="CollectionPath" String="MRPAreaVHSet"/>
+						<PropertyValue Bool="true" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="MRPArea"/>
+									<PropertyValue Property="ValueListProperty" String="MRPArea"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+									<PropertyValue Property="ValueListProperty" String="Plant"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="MRPAreaText"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/PlndIndepRqmtType">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="Value Help for Requirements Type"/>
+						<PropertyValue Property="CollectionPath" String="I_PlndIndepRqmtTypeValHelp"/>
+						<PropertyValue Bool="true" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="PlndIndepRqmtType"/>
+									<PropertyValue Property="ValueListProperty" String="PlndIndepRqmtType"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="RequirementTypeName"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/PlndIndepRqmtVersion">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="MRP Version Search Help"/>
+						<PropertyValue Property="CollectionPath" String="MRPVersionVHSet"/>
+						<PropertyValue Bool="false" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="PlndIndepRqmtVersion"/>
+									<PropertyValue Property="ValueListProperty" String="Version"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="DmndFcstVersionText"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/PlndIndepRqmtIsActive">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="Planned Independent Requirement Version Active Value help"/>
+						<PropertyValue Property="CollectionPath" String="VersionActiveVH"/>
+						<PropertyValue Bool="false" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="PlndIndepRqmtIsActive"/>
+									<PropertyValue Property="ValueListProperty" String="PlndIndepRqmtIsActive"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="Language"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="PlndIndepRqmtVersionActiveText"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtType/MRPController">
+				<Annotation Term="Common.ValueList">
+					<Record>
+						<PropertyValue Property="Label" String="MRP Controller Search Help"/>
+						<PropertyValue Property="CollectionPath" String="MRPControllerVHSet"/>
+						<PropertyValue Bool="true" Property="SearchSupported"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="MRPController"/>
+									<PropertyValue Property="ValueListProperty" String="MRPController"/>
+								</Record>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+									<PropertyValue Property="ValueListProperty" String="Plant"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="MRPControllerName"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities">
+				<Annotation Bool="true" Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering"/>
+				<Annotation Term="Aggregation.ApplySupported">
+					<Record>
+						<PropertyValue Property="Transformations">
+							<Collection>
+								<String>aggregate</String>
+								<String>groupby</String>
+								<String>filter</String>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue EnumMember="None" Property="Rollup"/>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities/PlannedIndepRqmt">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="FilterExpressionRestrictions">
+							<Collection>
+								<Record>
+									<PropertyValue Property="Property" PropertyPath="ChangedDate"/>
+									<PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection/>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection/>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities/PlannedIndepRqmtForecast">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection>
+								<PropertyPath>ForecastPeriod</PropertyPath>
+								<PropertyPath>ForecastQuantity</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection>
+								<PropertyPath>ForecastPeriod</PropertyPath>
+								<PropertyPath>ForecastQuantity</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities/PlannedIndepRqmtItem">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection/>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection/>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities/PlannedIndepRqmtObj">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection>
+								<PropertyPath>ForecastQuantity</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection>
+								<PropertyPath>ForecastQuantity</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities/SalesForecastChartSet">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection>
+								<PropertyPath>ForecastQuantity</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection>
+								<PropertyPath>ForecastQuantity</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.AreaOfResponsibilitySetType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>Plant</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.I_PlndIndepRqmtTypeValHelpType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>PlndIndepRqmtType</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.MRPAreaVHSetType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>MRPArea</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.MRPControllerVHSetType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>MRPController</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.MRPVersionVHSetType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>Version</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.MaterialVHSetType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>Product</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PlannedIndepRqmtTypeType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>PlndIndepRqmtType</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.RequirementSegmentType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>Product</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.VersionActiveVHType">
+				<Annotation Term="Common.SemanticKey">
+					<Collection>
+						<PropertyPath>PlndIndepRqmtIsActive</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities">
+				<Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+					<Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+						<PropertyValue Bool="true" Property="ReferencesAcrossChangeSetsSupported"/>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="PP_FCDM_MASS_MAINT.PP_FCDM_MASS_MAINT_Entities">
+				<Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+					<Record Type="Org.OData.Capabilities.V1.BatchSupportType"><PropertyValue Bool="true" Property="ReferencesAcrossChangeSetsSupported"/></Record>
+				</Annotation>
+			</Annotations><atom:link href="./sap/opu/odata/sap/PP_FCDM_MASS_MAINT/$metadata" rel="self" xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link href="./sap/opu/odata/sap/PP_FCDM_MASS_MAINT/$metadata" rel="latest-version" xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,24 @@
+<!--
+
+    Copyright (C) 2009-2024 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<core:View xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:sfi="sap.ui.comp.smartfield"
+	xmlns:sfo="sap.ui.comp.smartform" xmlns:table="sap.ui.table" xmlns:template="http://schemas.sap.com/sapui5/extension/sap.ui.core.template/1"
+	xmlns:uxap="sap.uxap" xmlns="sap.m" controllerName="zns.zf_ftp.pir_upload_program.ext.controller.materialDetail" height="90%">
+	<App id="_IDGenApp">
+		<pages>
+			<Page showHeader="false" showSubHeader="false" id="detailTable_panel">
+				<OverflowToolbar id="tabToolbar">
+					<Title id="materialDetailTitle"/>
+					<DatePicker id="startDate" change="onChangePlanStartDate" valueFormat="yyyy-MM-dd" displayFormat="MMM d, y" tooltip="{i18n>PlanStartDateToolTip}" width="20%"/>
+					<ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+					<Button id="massEdit" text="{i18n>MassMaintenanceButton}" type="Emphasized" press="onMassEditPressed"
+						tooltip="{i18n>MassMaintenanceButtonToolTip}"/>
+					<Button id="idDownlaod" icon="sap-icon://excel-attachment" type="Transparent" press="onDownloadButtonPressed"
+						tooltip="{i18n>DownloadToExcelButtonToolTipExp}"/>
+				</OverflowToolbar>
+			</Page>
+		</pages>
+	</App>
+</core:View>

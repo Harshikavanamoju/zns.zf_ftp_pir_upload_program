@@ -1,0 +1,65 @@
+<!--
+
+    Copyright (C) 2009-2024 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:smartfilterbar="sap.ui.comp.smartfilterbar" xmlns:core="sap.ui.core">
+	<smartfilterbar:ControlConfiguration key="AccCurentpdrange" label="{i18n>AccuracyCurrentPeriodFilter}" groupId="_BASIC"  index="40">
+		<smartfilterbar:customControl>
+			<MultiComboBox id="AccCurentpdrange-combobox" selectionChange="onSelect">
+				<core:Item key="50" text="{i18n>AccuracyFilterItem01}"></core:Item>
+				<core:Item key="75" text="{i18n>AccuracyFilterItem02}"></core:Item>
+				<core:Item key="100" text="{i18n>AccuracyFilterItem03}"></core:Item>
+				<core:Item key="125" text="{i18n>AccuracyFilterItem04}"></core:Item>
+				<core:Item key="126" text="{i18n>AccuracyFilterItem05}"></core:Item>
+			</MultiComboBox>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+	
+	<smartfilterbar:ControlConfiguration key="AccLastPeriodRange" label="{i18n>AccuracyLastPeriodFilter}" groupId="_BASIC"  index="41">
+		<smartfilterbar:customControl>
+			<MultiComboBox id="AccLastPeriodRange-combobox" selectionChange="onSelect">
+				<core:Item key="50" text="{i18n>AccuracyFilterItem01}"></core:Item>
+				<core:Item key="75" text="{i18n>AccuracyFilterItem02}"></core:Item>
+				<core:Item key="100" text="{i18n>AccuracyFilterItem03}"></core:Item>
+				<core:Item key="125" text="{i18n>AccuracyFilterItem04}"></core:Item>
+				<core:Item key="126" text="{i18n>AccuracyFilterItem05}"></core:Item>
+			</MultiComboBox>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+
+	<smartfilterbar:ControlConfiguration key="PeriodIndicator" label="{i18n>PeriodIndicator}" groupId="_BASIC"  index="42">
+		<smartfilterbar:customControl>
+			<ComboBox id="PeriodIndicator-comboBox" selectedKey="M" selectionChange="onSelectionChange">
+				<items>
+					<core:Item key="M" text="{i18n>PeriodIndicatorFilterItem01}"></core:Item>
+					<core:Item key="W" text="{i18n>PeriodIndicatorFilterItem02}"></core:Item>
+				</items>
+			</ComboBox>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+	<smartfilterbar:ControlConfiguration id="filtm" key="Reachmonth" label="{i18n>Reach}" visible="true" groupId="_BASIC" index="43">
+		<smartfilterbar:customControl >
+			<ComboBox id="ReachComboBoxm">
+				<items>
+					<core:Item key="0" text="{i18n>ReachMonthFilterItem01}"></core:Item>
+					<core:Item key="3" text="{i18n>ReachMonthFilterItem02}"></core:Item>
+					<core:Item key="6" text="{i18n>ReachMonthFilterItem03}"></core:Item>
+					<core:Item key="9" text="{i18n>ReachMonthFilterItem04}"></core:Item>
+				</items>
+			</ComboBox>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+	<smartfilterbar:ControlConfiguration id="filtw" key="Reachweek" label="{i18n>Reach}" visible="false" groupId="_BASIC" index="44">
+		<smartfilterbar:customControl>
+			<ComboBox id="ReachComboBoxw">
+				<items>
+					<core:Item key="0" text="{i18n>ReachWeekFilterItem01}"></core:Item>
+					<core:Item key="12" text="{i18n>ReachWeekFilterItem02}"></core:Item>
+					<core:Item key="24" text="{i18n>ReachWeekFilterItem03}"></core:Item>
+					<core:Item key="36" text="{i18n>ReachWeekFilterItem04}"></core:Item>
+				</items>
+			</ComboBox>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+</core:FragmentDefinition>

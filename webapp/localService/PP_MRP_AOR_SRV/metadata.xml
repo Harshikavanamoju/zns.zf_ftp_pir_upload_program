@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+<!--
+
+    Copyright (C) 2009-2024 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Communication" Namespace="com.sap.vocabularies.Communication.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Aggregation" Namespace="Org.OData.Aggregation.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="PersonalData" Namespace="com.sap.vocabularies.PersonalData.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Analytics" Namespace="com.sap.vocabularies.Analytics.v1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="Measures" Namespace="Org.OData.Measures.V1"/></edmx:Reference>
+	<edmx:Reference Uri="./sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="PP_MRP_AOR_SRV" sap:schema-version="1" xml:lang="en">
+			<EntityType Name="C_MRPControllerType" sap:content-version="1" sap:label="MRP Controller">
+<Key>
+<PropertyRef Name="Plant"/>
+<PropertyRef Name="MRPController"/>
+</Key>
+<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant"/>
+<Property MaxLength="3" Name="MRPController" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP Controller" sap:text="MRPControllerName"/>
+<Property MaxLength="18" Name="MRPControllerName" Type="Edm.String" sap:label="MRP Controller Name"/>
+<Property MaxLength="30" Name="PlantName" Type="Edm.String" sap:label="Plant Name"/>
+<Property MaxLength="12" Name="MRPControllerPhoneNumber" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP Controller Phone"/>
+<Property MaxLength="3" Name="PurchasingGroup" Type="Edm.String" sap:display-format="UpperCase" sap:label="Purchasing group"/>
+<Property MaxLength="4" Name="BusinessArea" Type="Edm.String" sap:display-format="UpperCase" sap:label="Business Area" sap:value-list="standard"/>
+<Property MaxLength="10" Name="ProfitCenter" Type="Edm.String" sap:display-format="UpperCase" sap:label="Profit Center"/>
+<Property MaxLength="70" Name="UserID" Type="Edm.String" sap:display-format="UpperCase" sap:label="Recipient"/>
+</EntityType>
+<EntityType Name="C_MRPRunParametersType" sap:content-version="1" sap:label="MRP Run Parameters">
+<Key>
+<PropertyRef Name="UserID"/>
+</Key>
+<Property MaxLength="12" Name="UserID" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="User"/>
+<Property Name="AllOrderBOMCompsAreIncldInPlng" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Order BOM Comp"/>
+<Property Name="BOMComponentIsIncldInPlng" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Chgd BOM Comps"/>
+<Property Name="PlanningDate" Precision="0" Type="Edm.DateTime" sap:display-format="Date" sap:label="Date"/>
+<Property MaxLength="1" Name="MRPMaterialScope" Type="Edm.String" sap:display-format="UpperCase" sap:label="Material Scope"/>
+<Property MaxLength="1" Name="MRPLivePlanningMode" Type="Edm.String" sap:display-format="UpperCase" sap:label="Planning Mode"/>
+<Property Name="MRPHasRegenerativePlanning" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Regenerat. Plng"/>
+<Property MaxLength="1" Name="PlannedOrderScheduling" Type="Edm.String" sap:display-format="UpperCase" sap:label="Scheduling"/>
+<Property Name="StockTransferMatlIsIncldInPlng" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="StkTransf Matls"/>
+</EntityType>
+<EntityType Name="C_SDMAreaOfResponsibilityType" sap:content-version="1" sap:label="MRP SDM Area of Responsibility">
+<Key>
+<PropertyRef Name="Plant"/>
+<PropertyRef Name="MRPController"/>
+<PropertyRef Name="UserID"/>
+</Key>
+<Property MaxLength="4" Name="Plant" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Plant" sap:text="PlantName"/>
+<Property MaxLength="3" Name="MRPController" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="MRP controller" sap:text="MRPControllerName"/>
+<Property MaxLength="12" Name="UserID" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="User"/>
+<Property MaxLength="30" Name="PlantName" Type="Edm.String" sap:label="Plant Name"/>
+<Property MaxLength="18" Name="MRPControllerName" Type="Edm.String" sap:label="MRP Controller Name"/>
+</EntityType>
+<EntityType Name="I_BusinessAreaStdVHType" sap:content-version="1" sap:label="Business Area" sap:value-list="true">
+<Key>
+<PropertyRef Name="BusinessArea"/>
+</Key>
+<Property MaxLength="4" Name="BusinessArea" Nullable="false" Type="Edm.String" sap:display-format="UpperCase" sap:label="Business Area" sap:text="BusinessArea_Text"/>
+<Property MaxLength="30" Name="BusinessArea_Text" Type="Edm.String" sap:creatable="false" sap:label="BA Description" sap:updatable="false"/>
+</EntityType>
+<EntityContainer Name="PP_MRP_AOR_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+<EntitySet EntityType="PP_MRP_AOR_SRV.C_MRPControllerType" Name="C_MRPController" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+<EntitySet EntityType="PP_MRP_AOR_SRV.C_MRPRunParametersType" Name="C_MRPRunParameters" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+<EntitySet EntityType="PP_MRP_AOR_SRV.C_SDMAreaOfResponsibilityType" Name="C_SDMAreaOfResponsibility" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+<EntitySet EntityType="PP_MRP_AOR_SRV.I_BusinessAreaStdVHType" Name="I_BusinessAreaStdVH" sap:content-version="1" sap:creatable="false" sap:deletable="false" sap:searchable="true" sap:updatable="false"/>
+</EntityContainer>
+<Annotations Target="PP_MRP_AOR_SRV.C_MRPControllerType/BusinessArea">
+<Annotation Term="Common.ValueList">
+<Record>
+<PropertyValue Property="Label" String="Business Area"/>
+<PropertyValue Property="CollectionPath" String="I_BusinessAreaStdVH"/>
+<PropertyValue Bool="true" Property="SearchSupported"/>
+<PropertyValue Property="Parameters">
+<Collection>
+<Record Type="Common.ValueListParameterInOut">
+<PropertyValue Property="LocalDataProperty" PropertyPath="BusinessArea"/>
+<PropertyValue Property="ValueListProperty" String="BusinessArea"/>
+</Record>
+<Record Type="Common.ValueListParameterDisplayOnly">
+<PropertyValue Property="ValueListProperty" String="BusinessArea_Text"/>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+</Annotations>
+<Annotations Target="PP_MRP_AOR_SRV.PP_MRP_AOR_SRV_Entities">
+<Annotation Bool="true" Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering"/>
+<Annotation Term="Aggregation.ApplySupported">
+<Record>
+<PropertyValue Property="Transformations">
+<Collection>
+<String>aggregate</String>
+<String>groupby</String>
+<String>filter</String>
+</Collection>
+</PropertyValue>
+<PropertyValue EnumMember="None" Property="Rollup"/>
+</Record>
+</Annotation>
+</Annotations>
+<Annotations Target="PP_MRP_AOR_SRV.PP_MRP_AOR_SRV_Entities">
+<Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+<Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+<PropertyValue Bool="true" Property="ReferencesAcrossChangeSetsSupported"/>
+</Record>
+</Annotation>
+</Annotations>
+			<atom:link href="./sap/opu/odata/sap/PP_MRP_AOR_SRV/$metadata" rel="self" xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link href="./sap/opu/odata/sap/PP_MRP_AOR_SRV/$metadata" rel="latest-version" xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
